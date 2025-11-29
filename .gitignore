@@ -1,0 +1,41 @@
+# CodeIgniter 4
+/writable/cache/*
+/writable/logs/*
+/writable/session/*
+/writable/uploads/*
+!/writable/cache/index.html
+!/writable/logs/index.html
+!/writable/session/index.html
+!/writable/uploads/index.html
+
+# Environment files
+.env
+.env.local
+.env.production
+
+# IDE files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Database backup
+*.sql
+*.backup
+
+# Composer
+/vendor/
+composer.lock
+
+# Node modules (jika ada)
+node_modules/
+npm-debug.log
+
+# Temporary files
+*.tmp
+*.temp
+*.log
