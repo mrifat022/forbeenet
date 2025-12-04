@@ -1546,7 +1546,7 @@
         // 2. CREATE CREDENTIALS > API Key
         // 3. Set restriction ke "None" untuk testing
         // 4. Pastikan billing enabled
-        apiKey: 'AIzaSyAcoY52P01UFCH3mADMMPKKhYeqZkWuaz4',
+        apiKey: '',
 
         // Jika API Key di atas tidak work, coba generate yang baru dan ganti di sini
         // apiKey: 'PASTE_API_KEY_BARU_DISINI',
