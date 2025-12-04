@@ -25,6 +25,7 @@
   <link rel="stylesheet" type="text/css" href="<?= base_url(); ?>assets/css/vendors/scrollbar.css">
   <link rel="stylesheet" type="text/css" href="<?= base_url(); ?>assets/css/vendors/animate.css">
   <link rel="stylesheet" type="text/css" href="<?= base_url(); ?>assets/css/vendors/sweetalert2.css">
+  <link rel="stylesheet" type="text/css" href="<?= base_url(); ?>assets/css/vendors/tagify.css">
   <link rel="stylesheet" type="text/css" href="<?= base_url(); ?>assets/css/vendors/jquery.dataTables.css">
   <link rel="stylesheet" type="text/css" href="<?= base_url(); ?>assets/css/vendors/dataTables.bootstrap5.css">
   <link rel="stylesheet" type="text/css" href="<?= base_url(); ?>assets/css/vendors/autoFill.bootstrap5.css">
@@ -105,6 +106,10 @@
   <script src="<?= base_url(); ?>assets/js/dashboard/default.js"></script>
   <script src="<?= base_url(); ?>assets/js/notify/index.js"></script>
   <script src="<?= base_url(); ?>assets/js/sweet-alert/sweetalert.min.js"></script>
+  <script src="<?= base_url(); ?>assets/js/datatable/datatables/dataTables.js"></script>
+  <script src="<?= base_url(); ?>assets/js/datatable/datatables/dataTables.select.js"></script>
+  <script src="<?= base_url(); ?>assets/js/datatable/datatables/select.bootstrap5.js"></script>
+  <script src="<?= base_url(); ?>assets/js/datatable/datatables/datatable.custom.js"></script>
   <script src="<?= base_url(); ?>assets/js/datatable/datatables/jquery.dataTables.min.js"></script>
   <script src="<?= base_url(); ?>assets/js/datatable/datatables/dataTables1.js"></script>
   <script src="<?= base_url(); ?>assets/js/datatable/datatables/dataTables.bootstrap5.js"></script>
@@ -132,12 +137,20 @@
   <script src="<?= base_url(); ?>assets/js/typeahead/typeahead.custom.js"></script>
   <script src="<?= base_url(); ?>assets/js/typeahead-search/handlebars.js"></script>
   <script src="<?= base_url(); ?>assets/js/typeahead-search/typeahead-custom.js"></script>
+  <script src="<?= base_url(); ?>assets/js/select2/tagify.js"></script>
+  <script src="<?= base_url(); ?>assets/js/select2/tagify.polyfills.min.js"></script>
+  <script src="<?= base_url(); ?>assets/js/select2/intltelinput.min.js"></script>
+  <script src="<?= base_url(); ?>assets/js/select2/telephone-input.js"></script>
+  <script src="<?= base_url(); ?>assets/js/select2/custom-inputsearch.js"></script>
+  <script src="<?= base_url(); ?>assets/js/select2/select3-custom.js"></script>
+  <script src="<?= base_url(); ?>assets/js/trash_popup.js"></script>
+  <script src="<?= base_url(); ?>assets/js/common-check.js"></script>
   <!-- Plugins JS Ends-->
   <!-- Theme js-->
   <script src="<?= base_url(); ?>assets/js/script.js"></script>
   <script src="<?= base_url(); ?>assets/js/script1.js"></script>
   <script src="<?= base_url(); ?>assets/js/theme-customizer/customizer.js"></script>
-  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <!-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> -->
   <script>
     function sum() {
       var txtFirstNumberValue = document.getElementById('txt1').value;

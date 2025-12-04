@@ -30,6 +30,9 @@
                                 <h5>Daftar Server Mikrotik</h5>
                             </div>
                             <div class="col-sm-6 text-end">
+                                <a href="<?= base_url('test_mikrotik_connection.php') ?>" target="_blank" class="btn btn-info mb-2" title="Buka diagnostic tool untuk troubleshooting koneksi">
+                                    <i class="fas fa-stethoscope"></i>&nbsp; Network Diagnostic
+                                </a>
                                 <button type="button" class="btn btn-success mb-2" data-bs-toggle="modal" data-bs-target="#modalTambah">
                                     <i class="fas fa-plus"></i>&nbsp; Tambah Mikrotik
                                 </button>
@@ -53,13 +56,47 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <tr>
-                                            <th scope="row">1</th>
-                                            <td>server pusat</td>
-                                            <td>10.25.2.106</td>
-                                            <td class="font-success">Terhubung</td>
-                                            <td>0</td>
-                                        </tr>
+                                        <?php if (empty($servers)): ?>
+                                            <tr>
+                                                <td colspan="5" class="text-center">Belum ada server Mikrotik. Tambahkan server baru untuk memulai.</td>
+                                            </tr>
+                                        <?php else: ?>
+                                            <?php $no = 1; ?>
+                                            <?php foreach ($servers as $server): ?>
+                                                <tr>
+                                                    <th scope="row"><?= $no++ ?></th>
+                                                    <td><?= esc($server['nama_server']) ?></td>
+                                                    <td><?= esc($server['host']) ?>:<?= esc($server['port']) ?></td>
+                                                    <td>
+                                                        <?php if ($server['status'] == 'aktif'): ?>
+                                                            <span class="badge badge-success">Terhubung</span>
+                                                        <?php else: ?>
+                                                            <span class="badge badge-secondary">Tidak Aktif</span>
+                                                        <?php endif; ?>
+                                                        <?php if ($server['terakhir_koneksi']): ?>
+                                                            <br><small class="text-muted"><?= date('d/m/Y H:i', strtotime($server['terakhir_koneksi'])) ?></small>
+                                                        <?php endif; ?>
+                                                    </td>
+                                                    <td>
+                                                        <button type="button" class="btn btn-sm btn-primary" onclick="testConnection(<?= $server['mikrotik_id'] ?>)" title="Test Koneksi">
+                                                            <i class="fas fa-plug"></i>
+                                                        </button>
+                                                        <!-- <button type="button" class="btn btn-sm btn-info" onclick="viewServerInfo(<?= $server['mikrotik_id'] ?>)" title="Info Server">
+                                                            <i class="fas fa-info-circle"></i>
+                                                        </button> -->
+                                                        <button type="button" class="btn btn-sm btn-info" onclick="window.location.href='<?= site_url('mikrotik/detail') ?>/<?= $server['mikrotik_id'] ?>'" title="Info Server">
+                                                            <i class="fas fa-info-circle"></i>
+                                                        </button>
+                                                        <button type="button" class="btn btn-sm btn-warning" onclick="editData(<?= $server['mikrotik_id'] ?>)" title="Edit">
+                                                            <i class="fas fa-edit"></i>
+                                                        </button>
+                                                        <button type="button" class="btn btn-sm btn-danger" onclick="hapus(<?= $server['mikrotik_id'] ?>)" title="Hapus">
+                                                            <i class="fas fa-trash"></i>
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                            <?php endforeach; ?>
+                                        <?php endif; ?>
                                     </tbody>
                                 </table>
                             </div>
@@ -82,29 +119,30 @@
                 <?= csrf_field(); ?>
                 <div class="modal-body">
                     <div class="row g-3">
-                        <div class="col-12 col-md-6">
+                        <div class="col-12">
                             <label for="nama_server" class="form-label">Nama Server</label>
-                            <div class="input-group mb-3">
-                                <input type="text" class="form-control" name="nama_server" required>
-                            </div>
+                            <input class="form-control" type="text" name="nama_server" id="nama_server" placeholder="Main Server" required />
+                            <small class="text-muted">Berikan nama yang mudah diidentifikasi untuk server</small>
                         </div>
-                        <div class="col-12 col-md-6">
-                            <label for="host" class="form-label">Host</label>
-                            <div class="input-group mb-3">
-                                <input type="text" class="form-control" name="host" required>
-                            </div>
+                        <div class="col-12 col-md-9">
+                            <label for="host" class="form-label">Host (IP Address)</label>
+                            <input class="form-control" type="text" name="host" id="host" placeholder="192.168.88.1" required />
+                            <small class="text-muted">Format wajib IP address (x.x.x.x), domain tidak diperbolehkan</small>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label for="port" class="form-label">Port</label>
+                            <input class="form-control" type="number" name="port" id="port" value="8728" required />
+                            <small class="text-muted">Default API: 8728</small>
                         </div>
                         <div class="col-12 col-md-6">
                             <label for="username" class="form-label">Username</label>
-                            <div class="input-group mb-3">
-                                <input type="text" class="form-control" name="username" required>
-                            </div>
+                            <input class="form-control" type="text" name="username" id="username" placeholder="admin" required />
+                            <small class="text-muted">User untuk login mikrotik via API</small>
                         </div>
                         <div class="col-12 col-md-6">
                             <label for="password" class="form-label">Password</label>
-                            <div class="input-group mb-3">
-                                <input type="password" class="form-control" name="password" required>
-                            </div>
+                            <input class="form-control" type="password" name="password" id="password" placeholder="Password" required />
+                            <small class="text-muted">Password akan dienkripsi AES-256</small>
                         </div>
                     </div>
                 </div>
@@ -122,33 +160,35 @@
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="modalEditLabel">Edit Data Tagihan Provider</h5>
+                <h5 class="modal-title" id="modalEditLabel">Edit Server Mikrotik</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <form id="formEdit">
                 <?= csrf_field(); ?>
                 <input type="hidden" name="_method" value="PUT">
-                <input type="hidden" name="tagihan_id" id="edit_tagihan_id">
+                <input type="hidden" name="mikrotik_id" id="edit_mikrotik_id">
                 <div class="modal-body">
                     <div class="row g-3">
-                        <div class="col-12 col-md-6">
-                            <label for="edit_nama_tagihan" class="form-label">Nama Tagihan</label>
-                            <div class="input-group mb-3">
-                                <input type="text" class="form-control" name="nama_tagihan" id="edit_nama_tagihan" required>
-                            </div>
+                        <div class="col-12">
+                            <label for="edit_nama_server" class="form-label">Nama Server</label>
+                            <input class="form-control" type="text" name="nama_server" id="edit_nama_server" required />
+                        </div>
+                        <div class="col-12 col-md-9">
+                            <label for="edit_host" class="form-label">Host (IP Address)</label>
+                            <input class="form-control" type="text" name="host" id="edit_host" required />
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label for="edit_port" class="form-label">Port</label>
+                            <input class="form-control" type="number" name="port" id="edit_port" required />
                         </div>
                         <div class="col-12 col-md-6">
-                            <label for="edit_provider" class="form-label">Provider</label>
-                            <div class="input-group mb-3">
-                                <input type="text" class="form-control" name="provider" id="edit_provider" required>
-                            </div>
+                            <label for="edit_username" class="form-label">Username</label>
+                            <input class="form-control" type="text" name="username" id="edit_username" required />
                         </div>
                         <div class="col-12 col-md-6">
-                            <div class="mb-3">
-                                <label for="edit_nominal" class="form-label">Nominal</label>
-                                <input type="text" class="form-control" id="edit_nominal_display" required>
-                                <input type="hidden" name="nominal" id="edit_nominal">
-                            </div>
+                            <label for="edit_password" class="form-label">Password</label>
+                            <input class="form-control" type="password" name="password" id="edit_password" placeholder="Kosongkan jika tidak diubah" />
+                            <small class="text-muted">Kosongkan jika tidak ingin mengubah password</small>
                         </div>
                     </div>
                 </div>
@@ -162,68 +202,41 @@
 </div>
 
 <script>
-    // Format number to Rupiah
-    function formatRupiah(angka) {
-        if (!angka) return '';
-        const numberString = angka.toString().replace(/[^,\d]/g, '');
-        const split = numberString.split(',');
-        const sisa = split[0].length % 3;
-        let rupiah = split[0].substr(0, sisa);
-        const ribuan = split[0].substr(sisa).match(/\d{3}/gi);
-
-        if (ribuan) {
-            const separator = sisa ? '.' : '';
-            rupiah += separator + ribuan.join('.');
-        }
-
-        rupiah = split[1] != undefined ? rupiah + ',' + split[1] : rupiah;
-        return rupiah;
-    }
-
-    // Parse Rupiah format to number
-    function parseRupiah(rupiah) {
-        return parseInt(rupiah.replace(/\./g, '').replace(/,/g, '')) || 0;
-    }
-
     document.addEventListener('DOMContentLoaded', function() {
-        // Format nominal on tambah modal
-        const nominalDisplay = document.getElementById('nominal_display');
-        if (nominalDisplay) {
-            nominalDisplay.addEventListener('keyup', function(e) {
-                let value = e.target.value;
-                e.target.value = formatRupiah(value);
-                document.getElementById('nominal').value = parseRupiah(value);
-            });
-        }
-
-        // Format nominal on edit modal
-        const editNominalDisplay = document.getElementById('edit_nominal_display');
-        if (editNominalDisplay) {
-            editNominalDisplay.addEventListener('keyup', function(e) {
-                let value = e.target.value;
-                e.target.value = formatRupiah(value);
-                document.getElementById('edit_nominal').value = parseRupiah(value);
-            });
-        }
-
         // Handle form tambah submission
         const formTambah = document.getElementById('formTambah');
         if (formTambah) {
             formTambah.addEventListener('submit', function(e) {
                 e.preventDefault();
-                console.log('Form Tambah submitted');
                 const formData = new FormData(this);
 
-                fetch('<?= site_url('tagihan/save') ?>', {
+                // Debug: Log form data
+                console.log('Submitting form with data:');
+                for (let pair of formData.entries()) {
+                    console.log(pair[0] + ': ' + pair[1]);
+                }
+
+                fetch('<?= site_url('mikrotik/save') ?>', {
                         method: 'POST',
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest'
+                        },
                         body: formData
                     })
                     .then(response => {
                         console.log('Response status:', response.status);
-                        return response.json();
+                        console.log('Response headers:', response.headers);
+                        return response.text().then(text => {
+                            console.log('Response text:', text);
+                            try {
+                                return JSON.parse(text);
+                            } catch (e) {
+                                throw new Error('Invalid JSON response: ' + text);
+                            }
+                        });
                     })
                     .then(data => {
-                        console.log('Response:', data);
+                        console.log('Parsed data:', data);
                         if (data.success) {
                             const modal = bootstrap.Modal.getInstance(document.getElementById('modalTambah'));
                             if (modal) {
@@ -233,15 +246,19 @@
                             Swal.fire({
                                 icon: 'success',
                                 title: 'Berhasil',
-                                text: data.message || 'Data berhasil ditambahkan',
+                                text: data.message || 'Server berhasil ditambahkan',
                             }).then(() => {
                                 window.location.reload();
                             });
                         } else {
+                            let errorMsg = data.message || 'Gagal menyimpan data';
+                            if (data.errors) {
+                                errorMsg += '\n' + Object.values(data.errors).join('\n');
+                            }
                             Swal.fire({
                                 icon: 'error',
                                 title: 'Error',
-                                text: data.message || 'Gagal menyimpan data'
+                                text: errorMsg
                             });
                         }
                     })
@@ -250,7 +267,7 @@
                         Swal.fire({
                             icon: 'error',
                             title: 'Error',
-                            text: 'Terjadi kesalahan: ' + error.message
+                            html: 'Terjadi kesalahan: ' + error.message
                         });
                     });
             });
@@ -261,22 +278,18 @@
         if (formEdit) {
             formEdit.addEventListener('submit', function(e) {
                 e.preventDefault();
-                console.log('Form Edit submitted');
-                const id = document.getElementById('edit_tagihan_id').value;
+                const id = document.getElementById('edit_mikrotik_id').value;
                 const formData = new FormData(this);
 
-                console.log('Tagihan ID:', id);
-
-                fetch('<?= site_url('tagihan') ?>/' + id, {
+                fetch('<?= site_url('mikrotik/update') ?>/' + id, {
                         method: 'POST',
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest'
+                        },
                         body: formData
                     })
-                    .then(response => {
-                        console.log('Update response status:', response.status);
-                        return response.json();
-                    })
+                    .then(response => response.json())
                     .then(data => {
-                        console.log('Update response:', data);
                         if (data.success) {
                             const modal = bootstrap.Modal.getInstance(document.getElementById('modalEdit'));
                             if (modal) {
@@ -286,7 +299,7 @@
                             Swal.fire({
                                 icon: 'success',
                                 title: 'Berhasil',
-                                text: data.message || 'Data berhasil diupdate',
+                                text: data.message || 'Server berhasil diupdate',
                             }).then(() => {
                                 window.location.reload();
                             });
@@ -312,24 +325,20 @@
 
     // Edit data function
     function editData(id) {
-        console.log('Edit data called with id:', id);
-        fetch('<?= site_url('tagihan/find') ?>/' + id, {
+        fetch('<?= site_url('mikrotik/find') ?>/' + id, {
                 headers: {
                     'X-Requested-With': 'XMLHttpRequest'
                 }
             })
-            .then(response => {
-                console.log('Response status:', response.status);
-                return response.json();
-            })
+            .then(response => response.json())
             .then(res => {
-                console.log('Data received:', res);
                 if (res.success) {
-                    document.getElementById('edit_tagihan_id').value = res.data.tagihan_id;
-                    document.getElementById('edit_nama_tagihan').value = res.data.nama_tagihan;
-                    document.getElementById('edit_provider').value = res.data.provider;
-                    document.getElementById('edit_nominal').value = res.data.nominal;
-                    document.getElementById('edit_nominal_display').value = formatRupiah(res.data.nominal);
+                    document.getElementById('edit_mikrotik_id').value = res.data.mikrotik_id;
+                    document.getElementById('edit_nama_server').value = res.data.nama_server;
+                    document.getElementById('edit_host').value = res.data.host;
+                    document.getElementById('edit_port').value = res.data.port;
+                    document.getElementById('edit_username').value = res.data.username;
+                    document.getElementById('edit_password').value = '';
 
                     const modalEdit = new bootstrap.Modal(document.getElementById('modalEdit'));
                     modalEdit.show();
@@ -352,11 +361,10 @@
     }
 
     // Delete function
-    function hapus(tagihan_id) {
-        console.log('Delete called with id:', tagihan_id);
+    function hapus(mikrotik_id) {
         Swal.fire({
             title: 'Apakah anda yakin?',
-            text: "Data tidak bisa dikembalikan!",
+            text: "Data server akan dihapus permanen!",
             icon: 'warning',
             showCancelButton: true,
             confirmButtonColor: '#d33',
@@ -365,31 +373,25 @@
             cancelButtonText: 'Batal'
         }).then((result) => {
             if (result.isConfirmed) {
-                console.log('Delete confirmed');
                 const formData = new FormData();
                 formData.append('_method', 'delete');
                 formData.append('<?= csrf_token() ?>', '<?= csrf_hash() ?>');
-                formData.append('tagihan_id', tagihan_id);
+                formData.append('mikrotik_id', mikrotik_id);
 
-                console.log('Sending delete request...');
-                fetch('<?= site_url('tagihan/delete') ?>', {
+                fetch('<?= site_url('mikrotik/delete') ?>', {
                         method: 'POST',
                         headers: {
                             'X-Requested-With': 'XMLHttpRequest'
                         },
                         body: formData
                     })
-                    .then(response => {
-                        console.log('Delete response status:', response.status);
-                        return response.json();
-                    })
+                    .then(response => response.json())
                     .then(data => {
-                        console.log('Delete response:', data);
                         if (data.success) {
                             Swal.fire({
                                 icon: 'success',
                                 title: 'Berhasil',
-                                text: data.message || 'Data berhasil dihapus',
+                                text: data.message || 'Server berhasil dihapus',
                             }).then(() => {
                                 window.location.reload();
                             });
@@ -411,6 +413,120 @@
                     });
             }
         });
+    }
+
+    // Test connection function
+    function testConnection(mikrotik_id) {
+        Swal.fire({
+            title: 'Testing Connection...',
+            text: 'Mohon tunggu',
+            allowOutsideClick: false,
+            didOpen: () => {
+                Swal.showLoading();
+            }
+        });
+
+        const formData = new FormData();
+        formData.append('<?= csrf_token() ?>', '<?= csrf_hash() ?>');
+        formData.append('mikrotik_id', mikrotik_id);
+
+        fetch('<?= site_url('mikrotik/testConnection') ?>', {
+                method: 'POST',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Koneksi Berhasil',
+                        text: data.message,
+                    }).then(() => {
+                        window.location.reload();
+                    });
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Koneksi Gagal',
+                        html: data.message
+                    });
+                }
+            })
+            .catch(error => {
+                console.error('Test connection error:', error);
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: 'Terjadi kesalahan: ' + error.message
+                });
+            });
+    }
+
+    // View server info function
+    function viewServerInfo(mikrotik_id) {
+        Swal.fire({
+            title: 'Loading Server Info...',
+            text: 'Mohon tunggu',
+            allowOutsideClick: false,
+            didOpen: () => {
+                Swal.showLoading();
+            }
+        });
+
+        fetch('<?= site_url('mikrotik/getServerInfo') ?>/' + mikrotik_id, {
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const info = data.data;
+                    let html = '<div class="text-start">';
+
+                    if (info.identity && info.identity[0]) {
+                        html += '<h6>Identity:</h6>';
+                        html += '<p>' + (info.identity[0].name || '-') + '</p>';
+                    }
+
+                    if (info.resource && info.resource[0]) {
+                        const res = info.resource[0];
+                        html += '<h6>System Resource:</h6>';
+                        html += '<ul>';
+                        html += '<li>Platform: ' + (res.platform || '-') + '</li>';
+                        html += '<li>Version: ' + (res.version || '-') + '</li>';
+                        html += '<li>Uptime: ' + (res.uptime || '-') + '</li>';
+                        html += '<li>CPU: ' + (res['cpu-load'] || '-') + '%</li>';
+                        html += '<li>Memory: ' + (res['free-memory'] || '-') + ' / ' + (res['total-memory'] || '-') + '</li>';
+                        html += '</ul>';
+                    }
+
+                    html += '</div>';
+
+                    Swal.fire({
+                        title: 'Server Information',
+                        html: html,
+                        width: '600px'
+                    });
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: data.message
+                    });
+                }
+            })
+            .catch(error => {
+                console.error('Get server info error:', error);
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: 'Gagal mengambil informasi server: ' + error.message
+                });
+            });
     }
 </script>
 

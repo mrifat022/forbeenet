@@ -123,10 +123,15 @@
                                         <td>Pengeluaran</td>
                                         <td colspan="2"><?= format_rupiah($total_pengeluaran) ?></td>
                                     </tr>
-                                    <br>
+                                </tbody>
+                            </table>
+                            <table class="table table-hover table-striped table-bordered">
+                                <thead class="table-light">
                                     <tr>
                                         <td colspan="4"><b>RINCIAN</b></td>
                                     </tr>
+                                </thead>
+                                <tbody>
                                     <tr>
                                         <td width="50"><b>No</b></td>
                                         <td width="200"><b>Jenis</b></td>

@@ -20,7 +20,7 @@
             </div>
         </div>
     </div><!-- Container-fluid starts-->
-    <div class="container-fluid basic_table">
+    <div class="container-fluid user-list-wrapper">
         <div class="row">
             <div class="col-sm-12">
                 <div class="card">

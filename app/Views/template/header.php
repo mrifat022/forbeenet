@@ -71,14 +71,17 @@
                             }
                             ?>
                             <div class="flex-grow-1"><span><?= $user ? $user->full_name : 'User' ?></span>
-                                <p class="mb-0">Admin <i class="middle fa-solid fa-angle-down"></i></p>
+                                <p class="mb-0">
+                                    <?= $user ? ($user->role == 1 ? 'Admin' : 'Teknisi') : 'User' ?>
+                                    <i class="middle fa-solid fa-angle-down"></i>
+                                </p>
                             </div>
                         </div>
                         <ul class="profile-dropdown onhover-show-div">
-                            <li><a href="sign-up.html"><i data-feather="user"></i><span>Account </span></a></li>
+                            <!-- <li><a href="sign-up.html"><i data-feather="user"></i><span>Account </span></a></li>
                             <li><a href="mail-box.html"><i data-feather="mail"></i><span>Inbox</span></a></li>
                             <li><a href="task.html"><i data-feather="file-text"></i><span>Taskboard</span></a></li>
-                            <li><a href="add-user.html"><i data-feather="settings"></i><span>Settings</span></a></li>
+                            <li><a href="add-user.html"><i data-feather="settings"></i><span>Settings</span></a></li> -->
                             <li><a href="<?= site_url('auth/logout') ?>"><i data-feather="log-in"> </i><span>Log out</span></a></li>
                         </ul>
                     </li>

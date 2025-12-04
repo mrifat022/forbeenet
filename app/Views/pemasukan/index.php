@@ -132,7 +132,7 @@
                             <table class="display table-striped" id="export-button">
                                 <thead>
                                     <tr>
-                                        <th scope="col" style="width: 50px;">ID PEL</th>
+                                        <th scope="col" style="width: 100px;">ID Customer</th>
                                         <th scope="col" style="width: 100px;">Nama Pelanggan</th>
                                         <th scope="col" style="width: 100px;">Paket</th>
                                         <th scope="col" style="width: 100px;">Harga</th>
@@ -142,7 +142,7 @@
                                 <tbody>
                                     <?php foreach ($pembayaran as $value) : ?>
                                         <tr>
-                                            <td><?= $value->ppoe ?></td>
+                                            <td><?= $value->pelanggan_id ?></td>
                                             <td><?= $value->nama_pelanggan ?></td>
                                             <td><?= $value->nama_paket ?> Mbps</td>
                                             <td>Rp <?= number_format($value->harga, 0, ',', '.') ?></td>
@@ -160,7 +160,7 @@
                                 </tbody>
                                 <tfoot>
                                     <tr>
-                                        <th scope="col" style="width: 50px;">ID PEL</th>
+                                        <th scope="col" style="width: 100px;">ID Customer</th>
                                         <th scope="col" style="width: 100px;">Nama Pelanggan</th>
                                         <th scope="col" style="width: 100px;">Paket</th>
                                         <th scope="col" style="width: 100px;">Harga</th>

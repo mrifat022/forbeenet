@@ -70,7 +70,6 @@ class Pemasukan extends BaseController
                     'nama_pelanggan' => $p->nama_pelanggan,
                     'nama_paket' => $p->nama_paket,
                     'harga' => $p->harga,
-                    'ppoe' => $p->ppoe,
                     'no_hp' => $p->no_hp,
                     'status_bayar' => 0
                 ];

@@ -10,7 +10,22 @@ class PelangganModel extends Model
     protected $primaryKey    = 'pelanggan_id';
     protected $returnType    = 'object';
     protected $useTimestamps = true;
-    protected $allowedFields = ['nama_pelanggan', 'id_paket', 'harga', 'ppoe', 'no_hp', 'status', 'status_bayar'];
+    protected $allowedFields = [
+        'pelanggan_id',
+        'nama_pelanggan',
+        'id_paket',
+        'harga',
+        'no_hp',
+        'alamat',
+        'latitude',
+        'longitude',
+        'status',
+        'status_bayar',
+        'mikrotik_id',
+        'pppoe_user',
+        'pppoe_password',
+        'model_koneksi'
+    ];
 
     /**
      * Get all pelanggan with paket info
@@ -22,7 +37,8 @@ class PelangganModel extends Model
         $builder = $this->db->table('pelanggan');
         return $builder
             ->select('pelanggan.*, paket.nama_paket')
-            ->join('paket', 'paket_id = pelanggan.id_paket')
+            ->join('paket', 'paket.paket_id = pelanggan.id_paket')
+            ->orderBy('pelanggan.pelanggan_id', 'DESC')
             ->get()
             ->getResult();
     }
@@ -41,7 +57,7 @@ class PelangganModel extends Model
         $builder = $this->db->table('pelanggan');
         return $builder
             ->select('pelanggan.*, paket.nama_paket')
-            ->join('paket', 'paket_id = pelanggan.id_paket')
+            ->join('paket', 'paket.paket_id = pelanggan.id_paket')
             ->where('DATE(pelanggan.created_at) <=', 'LAST_DAY("' . $date . '")', false)
             ->where('pelanggan.status', 1)
             ->get()

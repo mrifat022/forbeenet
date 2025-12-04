@@ -109,7 +109,7 @@
                                  <use href="<?= base_url(); ?>assets/svg/icon-sprite.svg#fill-board"></use>
                              </svg><span>Paket</span></a>
                      </li>
-                     <li class="sidebar-list"><i class="fa-solid fa-thumbtack"></i><a class="sidebar-link sidebar-title link-nav" href="">
+                     <!-- <li class="sidebar-list"><i class="fa-solid fa-thumbtack"></i><a class="sidebar-link sidebar-title link-nav" href="">
                              <svg class="stroke-icon">
                                  <use href="<?= base_url(); ?>assets/svg/icon-sprite.svg#stroke-learning"></use>
                              </svg><svg class="fill-icon">
@@ -122,6 +122,18 @@
                              </svg><svg class="fill-icon">
                                  <use href="<?= base_url(); ?>assets/svg/icon-sprite.svg#fill-starter-kit"></use>
                              </svg><span>Aset</span>
+                         </a>
+                     </li> -->
+                     <li class="sidebar-main-title">
+                         <div>
+                             <h6>Pengaturan</h6>
+                         </div>
+                     </li>
+                     <li class="sidebar-list">
+                         <i class="fa-solid fa-thumbtack"></i>
+                         <a class="sidebar-link" href="<?= base_url(); ?>user">
+                             <i class="icofont icofont-ui-user"></i>
+                             <span style="text-indent: 15px;">Manajemen User </span>
                          </a>
                      </li>
                      <li class="sidebar-main-title">

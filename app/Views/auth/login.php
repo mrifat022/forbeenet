@@ -49,7 +49,7 @@
                     <div>
                         <div><a class="logo text-start" href="index.html"><img class="img-fluid for-light" src="<?= base_url(); ?>assets/images/logo/forbee.png" alt="looginpage"><img class="img-fluid for-dark" src="<?= base_url(); ?>assets/images/logo/logo_dark.png" alt="looginpage"></a></div>
                         <div class="login-main">
-                            <form class="theme-form" method="POST" action="<?= site_url('auth/loginProcess') ?>">
+                            <form class="theme-form" method="POST" action="<?= site_url('login/process') ?>">
                                 <?= csrf_field(); ?>
                                 <h4>Login Admin</h4>
                                 <p>Masukkan Username dan Password untuk Login</p>

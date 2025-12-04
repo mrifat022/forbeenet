@@ -1465,7 +1465,7 @@
   tagify = new Tagify(input, {
     enforceWhitelist: true,
     mode: "select",
-    whitelist: ["Mofi", "Roxo", "Tivo"],
+    whitelist: ["Mofi", "Roxo", "Tivo",],
     blacklist: ["foo", "bar"],
   });
 

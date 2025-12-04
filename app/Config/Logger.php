@@ -89,8 +89,6 @@ class Logger extends BaseConfig
                 'emergency',
                 'debug',
                 'error',
-                'info',
-                'notice',
                 'warning',
             ],
 

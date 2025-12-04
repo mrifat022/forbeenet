@@ -73,6 +73,8 @@ class Filters extends BaseConfig
                 'pelanggan/*',
                 'pemasukan',
                 'pemasukan/*',
+                'mikrotik',
+                'mikrotik/*',
             ]
         ]
     ];

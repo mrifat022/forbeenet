@@ -44,6 +44,9 @@ $routes->delete('pengeluaran/delete', 'Pengeluaran::delete');
 // Pelanggan
 $routes->get('pelanggan/create', 'Pelanggan::create');
 $routes->post('pelanggan/save', 'Pelanggan::save');
+$routes->get('pelanggan/find/(:num)', 'Pelanggan::find/$1');
+$routes->get('pelanggan/getDetail/(:num)', 'Pelanggan::getDetail/$1');
+$routes->get('pelanggan/getPPPoESecrets/(:num)', 'Pelanggan::getPPPoESecrets/$1');
 $routes->get('pelanggan/edit/(:any)', 'Pelanggan::edit/$1');
 $routes->put('pelanggan/(:any)', 'Pelanggan::update/$1');
 $routes->delete('pelanggan/delete', 'Pelanggan::delete');
@@ -65,6 +68,16 @@ $routes->put('pemasukan/(:any)', 'Pemasukan::update/$1');
 $routes->delete('pemasukan/delete', 'Pemasukan::delete');
 $routes->post('pemasukan/updateStatus', 'Pemasukan::updateStatus');
 $routes->post('pemasukan/find/(:num)', 'Pemasukan::find/$1');
+
+// Mikrotik
+$routes->get('mikrotik', 'Mikrotik::index');
+$routes->get('detail/(:num)', 'Mikrotik::detail/$1');
+$routes->post('mikrotik/save', 'Mikrotik::save');
+$routes->get('mikrotik/find/(:num)', 'Mikrotik::find/$1');
+$routes->post('mikrotik/update/(:num)', 'Mikrotik::update/$1');
+$routes->post('mikrotik/delete', 'Mikrotik::delete');
+$routes->post('mikrotik/testConnection', 'Mikrotik::testConnection');
+$routes->get('mikrotik/getServerInfo/(:num)', 'Mikrotik::getServerInfo/$1');
 
 // API
 $routes->resource('api/home', ['controller' => 'Api\Home']);
